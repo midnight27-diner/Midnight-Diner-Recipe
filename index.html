@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120c09" />
   <title>深夜食堂・めしや｜全季料理手札</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #0f0d0b;
-      --bg-card: #181411;
-      --bg-card-hover: #211b17;
-      --lantern-amber: #e89b3c;
-      --lantern-glow: rgba(232, 155, 60, 0.16);
-      --noren-red: #c44536;
-      --text-main: #f4ede4;
-      --text-muted: #9e9183;
-      --border-subtle: rgba(232, 155, 60, 0.18);
-      --font-serif: 'Shippori Mincho', serif;
-      --font-sans: 'Noto Sans TC', sans-serif;
-      --radius-lg: 16px;
-      --radius-sm: 8px;
+      --alley-dark: #0e0a08;
+      --wood-dark: #1b120d;
+      --wood-mid: #281b13;
+      --wood-light: #3a271b;
+      --wood-edge: #563a28;
+      --noren-indigo: #1c2e40;
+      --noren-border: #334d66;
+      --chochin-red: #b83828;
+      --chochin-glow: rgba(242, 154, 56, 0.28);
+      --lantern-amber: #f0a442;
+      --washi-cream: #f5ebd9;
+      --washi-muted: #b5a490;
+      --stamp-red: #c84635;
+      --font-serif: 'Shippori Mincho', "Yu Mincho", serif;
+      --font-sans: 'Noto Sans TC', system-ui, sans-serif;
     }
 
     * {
@@ -31,292 +34,515 @@
     }
 
     body {
-      background-color: var(--bg-deep);
-      color: var(--text-main);
+      background-color: var(--alley-dark);
+      color: var(--washi-cream);
       font-family: var(--font-sans);
       line-height: 1.65;
       min-height: 100vh;
-      /* 深夜暖燈籠氛圍光暈 */
+      overflow-x: hidden;
+      /* 深夜小巷＋屋台暖燈籠向下灑落的光暈與細木紋 */
       background-image:
-        radial-gradient(circle at 50% -10%, rgba(232, 155, 60, 0.18) 0%, transparent 55%),
-        radial-gradient(circle at 85% 30%, rgba(196, 69, 54, 0.08) 0%, transparent 45%);
+        radial-gradient(ellipse 75% 420px at 50% 0%, rgba(240, 164, 66, 0.24) 0%, rgba(184, 56, 40, 0.08) 48%, transparent 78%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 28px);
     }
 
-    /* 頂部暖簾與看板 */
-    header {
+    /* =========================================================
+       屋台頂部架構：木造屋簷 ＋ 竹竿暖簾 ＋ 左右赤提燈
+       ========================================================= */
+    .yatai-roof {
+      position: relative;
+      background:
+        repeating-linear-gradient(90deg, #160e0a 0px, #211610 18px, #140d09 36px);
+      border-top: 6px solid #3c281c;
+      border-bottom: 4px solid #090605;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      padding-bottom: 0.75rem;
+    }
+
+    /* 屋簷下緣木條與銅釘裝飾 */
+    .yatai-eaves {
+      height: 14px;
+      background: linear-gradient(180deg, #3b271b 0%, #22160f 100%);
+      border-bottom: 1px solid rgba(240, 164, 66, 0.2);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .yatai-eaves span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #8c6538;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .stall-top-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 2rem;
-      text-align: center;
+      padding: 0 1.25rem;
       position: relative;
-
-      & .noren-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.35rem 1rem;
-        border: 1px solid var(--border-subtle);
-        border-radius: 999px;
-        background: rgba(24, 20, 17, 0.8);
-        color: var(--lantern-amber);
-        font-family: var(--font-serif);
-        font-size: 0.9rem;
-        letter-spacing: 0.2em;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 0 24px var(--lantern-glow);
-      }
-
-      & .lantern-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--lantern-amber);
-        box-shadow: 0 0 10px var(--lantern-amber);
-        animation: flicker 3.5s infinite alternate ease-in-out;
-      }
-
-      & h1 {
-        font-family: var(--font-serif);
-        font-size: clamp(2.2rem, 5vw, 3.4rem);
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        color: var(--text-main);
-        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-        margin-bottom: 0.75rem;
-      }
-
-      & .subtitle {
-        font-family: var(--font-serif);
-        color: var(--text-muted);
-        font-size: clamp(0.95rem, 2vw, 1.1rem);
-        max-width: 540px;
-        margin: 0 auto;
-      }
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    @keyframes flicker {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(0.92); }
+    /* 竹竿 */
+    .bamboo-pole {
+      width: min(760px, 96%);
+      height: 10px;
+      margin-top: 1.1rem;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #9c7d4c 0%, #6e542e 65%, #4a371d 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+      position: relative;
+      display: flex;
+      justify-content: space-evenly;
+    }
+    .bamboo-pole::before,
+    .bamboo-pole::after {
+      content: "";
+      width: 3px;
+      height: 100%;
+      background: #3d2c15;
     }
 
-    /* 搜尋與季數篩選控制列 */
+    /* 四片式日式暖簾（Noren） */
+    .noren-curtain {
+      width: min(680px, 90%);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: -2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .noren-flap {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, #162534 0%, var(--noren-indigo) 65%, #152331 100%);
+      border: 1px solid var(--noren-border);
+      border-top: 4px solid #101b26;
+      border-bottom: 3px solid #294158;
+      border-radius: 0 0 4px 4px;
+      padding: 1.15rem 0.5rem 1.35rem;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
+      transform-origin: top center;
+      animation: norenBreeze 6s ease-in-out infinite alternate;
+    }
+    .noren-flap:nth-child(2) { animation-delay: -1.5s; }
+    .noren-flap:nth-child(3) { animation-delay: -3s; }
+    .noren-flap:nth-child(4) { animation-delay: -4.5s; }
+
+    .noren-char {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1.5px solid rgba(245, 235, 217, 0.72);
+      border-radius: 50%;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--washi-cream);
+      letter-spacing: 0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes norenBreeze {
+      0% { transform: perspective(500px) rotateX(0deg); }
+      100% { transform: perspective(500px) rotateX(4deg); }
+    }
+
+    /* 左右懸掛赤提燈 */
+    .chochin {
+      position: absolute;
+      top: 0.4rem;
+      width: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: lanternSway 4.8s ease-in-out infinite alternate;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .chochin--left { left: 2.5%; }
+    .chochin--right { right: 2.5%; animation-delay: -2.4s; }
+
+    .chochin-cord {
+      width: 2px;
+      height: 18px;
+      background: #4a3828;
+    }
+    .chochin-cap {
+      width: 34px;
+      height: 7px;
+      background: #17110d;
+      border-radius: 3px;
+      border: 1px solid #4a3525;
+    }
+    .chochin-body {
+      width: 62px;
+      height: 88px;
+      border-radius: 28px;
+      background:
+        repeating-linear-gradient(180deg, transparent 0px, transparent 13px, rgba(72, 16, 10, 0.55) 14px, rgba(72, 16, 10, 0.55) 15px),
+        radial-gradient(circle at 50% 48%, #ffbe5c 0%, #e05a36 52%, #9e2619 100%);
+      border: 1px solid #ff9c5966;
+      box-shadow:
+        0 0 28px rgba(240, 148, 54, 0.55),
+        0 0 60px rgba(214, 68, 42, 0.35),
+        inset 0 0 14px rgba(255, 224, 150, 0.5);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: #1c0c08;
+      text-shadow: 0 1px 0 rgba(255, 220, 170, 0.45);
+      animation: lanternPulse 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes lanternSway {
+      0% { transform: rotate(-2.2deg); }
+      100% { transform: rotate(2.2deg); }
+    }
+    @keyframes lanternPulse {
+      0% { filter: brightness(0.95); }
+      100% { filter: brightness(1.08); }
+    }
+
+    /* 屋台看板與營業時間 */
+    .stall-signboard {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 2.25rem;
+      text-align: center;
+    }
+
+    .hours-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 1.1rem;
+      background: linear-gradient(180deg, #2b1d14 0%, #1c130d 100%);
+      border: 1px solid rgba(240, 164, 66, 0.35);
+      border-radius: 4px;
+      color: var(--lantern-amber);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .lantern-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lantern-amber);
+      box-shadow: 0 0 10px var(--lantern-amber);
+    }
+
+    .stall-signboard h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--washi-cream);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-serif);
+      color: var(--washi-muted);
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       檜木吧檯搜尋與木札篩選列
+       ========================================================= */
     .controls-wrapper {
       position: sticky;
-      top: 1rem;
+      top: 0.75rem;
       z-index: 20;
       max-width: 1120px;
-      margin: 0 auto 2.5rem;
-      padding: 0 1.5rem;
+      margin: 0 auto 2.25rem;
+      padding: 0 1.25rem;
     }
 
-    .controls-bar {
-      background: rgba(24, 20, 17, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+    .hinoki-counter {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 220, 175, 0.03) 0px, rgba(255, 220, 175, 0.03) 2px, transparent 2px, transparent 22px),
+        linear-gradient(180deg, #332217 0%, #231710 100%);
+      border: 1px solid #593d2b;
+      border-top: 3px solid #7d573d;
+      border-radius: 8px;
       padding: 1rem 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      gap: 0.95rem;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 232, 198, 0.15);
     }
 
     .top-row {
       display: flex;
       gap: 0.75rem;
       flex-wrap: wrap;
-
-      & .search-box {
-        flex: 1;
-        min-width: 220px;
-        position: relative;
-
-        & input {
-          width: 100%;
-          padding: 0.7rem 1rem 0.7rem 2.5rem;
-          background: rgba(15, 13, 11, 0.85);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: var(--radius-sm);
-          color: var(--text-main);
-          font-size: 0.95rem;
-          font-family: inherit;
-          transition: border-color 0.25s, box-shadow 0.25s;
-
-          &:focus {
-            outline: none;
-            border-color: var(--lantern-amber);
-            box-shadow: 0 0 0 3px var(--lantern-glow);
-          }
-        }
-
-        & svg {
-          position: absolute;
-          left: 0.85rem;
-          top: 50%;
-          transform: translateY(-50%);
-          color: var(--text-muted);
-          pointer-events: none;
-        }
-      }
-
-      & .random-btn {
-        padding: 0.7rem 1.2rem;
-        background: linear-gradient(135deg, var(--noren-red), #9e3326);
-        color: #fff;
-        border: none;
-        border-radius: var(--radius-sm);
-        font-family: var(--font-serif);
-        font-weight: 700;
-        font-size: 0.95rem;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-        transition: transform 0.2s, filter 0.2s;
-        white-space: nowrap;
-
-        &:hover {
-          transform: translateY(-1px);
-          filter: brightness(1.1);
-        }
-      }
     }
 
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.72rem 1rem 0.72rem 2.55rem;
+      background: #120c09;
+      border: 1px solid #4c3425;
+      border-radius: 6px;
+      color: var(--washi-cream);
+      font-size: 0.95rem;
+      font-family: inherit;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-box input::placeholder {
+      color: #857564;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--lantern-amber);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 0 0 3px var(--chochin-glow);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--lantern-amber);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* 赤漆木牌隨機按鈕 */
+    .random-btn {
+      padding: 0.72rem 1.25rem;
+      background: linear-gradient(180deg, #b83b2b 0%, #87261b 100%);
+      color: #fff8ee;
+      border: 1px solid #df6b58;
+      border-radius: 6px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .random-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    /* 季數木札標籤列 */
     .season-tabs {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.55rem;
       overflow-x: auto;
+      padding-top: 0.15rem;
       padding-bottom: 0.2rem;
       scrollbar-width: none;
+    }
+    .season-tabs::-webkit-scrollbar { display: none; }
 
-      &::-webkit-scrollbar { display: none; }
-
-      & button {
-        padding: 0.45rem 1rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: transparent;
-        color: var(--text-muted);
-        font-family: var(--font-serif);
-        font-size: 0.9rem;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: all 0.2s ease;
-
-        &:hover {
-          color: var(--text-main);
-          border-color: var(--border-subtle);
-        }
-
-        &.active {
-          background: var(--lantern-amber);
-          color: #14100c;
-          font-weight: 700;
-          border-color: var(--lantern-amber);
-          box-shadow: 0 0 16px var(--lantern-glow);
-        }
-      }
+    .season-tabs button {
+      position: relative;
+      padding: 0.45rem 1rem 0.45rem 1.45rem;
+      border-radius: 4px;
+      border: 1px solid #573c2a;
+      background: linear-gradient(180deg, #2b1d14 0%, #1e140e 100%);
+      color: var(--washi-muted);
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    /* 菜單網格 */
+    /* 木札左側的小吊孔 */
+    .season-tabs button::before {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #110b08;
+      border: 1px solid #6e4d37;
+    }
+
+    .season-tabs button:hover {
+      color: var(--washi-cream);
+      border-color: var(--lantern-amber);
+    }
+
+    .season-tabs button.active {
+      background: linear-gradient(180deg, #f3ae52 0%, #d9872b 100%);
+      color: #1b110a;
+      font-weight: 800;
+      border-color: #ffd089;
+      box-shadow: 0 0 16px var(--chochin-glow);
+    }
+
+    .season-tabs button.active::before {
+      background: #5c3412;
+      border-color: #3a1f09;
+    }
+
+    /* =========================================================
+       屋台木札菜單牆（お品書き）
+       ========================================================= */
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 1.5rem 5rem;
+      padding: 0 1.25rem 5rem;
     }
 
     .stats-line {
       font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
+      color: var(--washi-muted);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed rgba(240, 164, 66, 0.22);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-family: var(--font-serif);
     }
 
     .recipe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
 
+    /* 木牌菜單卡片 */
     .recipe-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: var(--radius-lg);
-      padding: 1.6rem;
+      background:
+        repeating-linear-gradient(175deg, rgba(255, 224, 182, 0.025) 0px, rgba(255, 224, 182, 0.025) 2px, transparent 2px, transparent 18px),
+        linear-gradient(180deg, #291c14 0%, #1c130e 100%);
+      border: 1px solid #583c2a;
+      border-top: 3px solid #7c563d;
+      border-radius: 6px;
+      padding: 1.75rem 1.5rem 1.4rem;
       position: relative;
-      overflow: hidden;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.3s ease,
-                  background-color 0.3s ease,
-                  box-shadow 0.3s ease;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 3px rgba(15, 10, 7, 0.45);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
 
-      &::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, transparent, var(--lantern-amber), transparent);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
+    /* 木牌頂部中央的吊掛圓孔與銅釘 */
+    .recipe-card::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d6a15c, #5c3d22);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
 
-      &:hover {
-        transform: translateY(-5px);
-        background: var(--bg-card-hover);
-        border-color: var(--border-subtle);
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px var(--lantern-glow);
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--lantern-amber);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.7),
+        0 0 26px rgba(240, 164, 66, 0.25),
+        inset 0 0 0 3px rgba(240, 164, 66, 0.14);
+    }
 
-        &::before { opacity: 1; }
-      }
-
-      &.highlight-pick {
-        border-color: var(--lantern-amber);
-        box-shadow: 0 0 32px rgba(232, 155, 60, 0.35);
-      }
+    .recipe-card.highlight-pick {
+      border-color: #ffca7a;
+      box-shadow:
+        0 0 38px rgba(240, 164, 66, 0.48),
+        inset 0 0 0 3px rgba(240, 164, 66, 0.28);
     }
 
     .card-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.9rem;
+      margin-top: 0.35rem;
+      margin-bottom: 0.85rem;
       font-size: 0.82rem;
+    }
 
-      & .ep-badge {
-        color: var(--lantern-amber);
-        font-family: var(--font-serif);
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        background: rgba(232, 155, 60, 0.1);
-        padding: 0.2rem 0.65rem;
-        border-radius: 6px;
-      }
+    /* 朱紅和風印章標籤 */
+    .ep-badge {
+      color: #ffdfd6;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--stamp-red);
+      border: 1px solid #e66a58;
+      padding: 0.18rem 0.6rem;
+      border-radius: 3px;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+    }
 
-      & .cook-time {
-        color: var(--text-muted);
-      }
+    .cook-time {
+      color: var(--lantern-amber);
+      font-family: var(--font-serif);
     }
 
     .card-title {
       font-family: var(--font-serif);
       font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+      color: var(--washi-cream);
+      line-height: 1.35;
     }
 
+    /* 嵌入式和紙故事引文 */
     .card-quote {
       font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
+      color: #d6c7b4;
+      background: rgba(245, 235, 217, 0.05);
+      border-left: 2.5px solid var(--stamp-red);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 1.2rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -324,60 +550,131 @@
     }
 
     .card-footer {
-      border-top: 1px dashed rgba(255, 255, 255, 0.08);
-      padding-top: 0.9rem;
+      border-top: 1px dashed rgba(240, 164, 66, 0.22);
+      padding-top: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+    }
 
-      & .ingredients-preview {
-        color: var(--text-muted);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+    .ingredients-preview {
+      color: var(--washi-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-      & .read-more {
-        color: var(--lantern-amber);
-        font-weight: 500;
-        white-space: nowrap;
-      }
+    .read-more {
+      color: var(--lantern-amber);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 4rem 1rem;
-      color: var(--text-muted);
+      padding: 4rem 1.5rem;
+      color: var(--washi-muted);
       font-family: var(--font-serif);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-lg);
+      font-size: 1.05rem;
+      background: rgba(27, 18, 13, 0.75);
+      border: 1px dashed #583c2a;
+      border-radius: 8px;
     }
 
+    /* 屋台木格柵頁尾 */
     footer {
       text-align: center;
       padding: 2rem 1rem 3rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--washi-muted);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 24px),
+        #120b08;
+      border-top: 3px solid #3c281c;
+    }
+
+    @media (max-width: 780px) {
+      .chochin {
+        width: 48px;
+        top: 0.25rem;
+      }
+      .chochin-body {
+        width: 44px;
+        height: 64px;
+        font-size: 1.05rem;
+      }
+      .chochin-cap {
+        width: 24px;
+      }
+      .noren-curtain {
+        width: 76%;
+        gap: 4px;
+      }
+      .noren-flap {
+        padding: 0.8rem 0.25rem 0.95rem;
+      }
+      .noren-char {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1.05rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="noren-badge">
-      <span class="lantern-dot"></span>
-      <span>めしや・營業時間 00:00 - 07:00</span>
+  <!-- 屋台木屋簷、竹竿暖簾與赤提燈 -->
+  <header class="yatai-roof">
+    <div class="yatai-eaves" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
-    <h1>深夜食堂・料理手札</h1>
-    <p class="subtitle">「菜單上只有這些，但只要我做得出來，點什麼都可以。」</p>
+
+    <div class="stall-top-inner">
+      <!-- 左赤提燈 -->
+      <div class="chochin chochin--left" aria-hidden="true">
+        <div class="chochin-cord"></div>
+        <div class="chochin-cap"></div>
+        <div class="chochin-body">めし</div>
+        <div class="chochin-cap"></div>
+      </div>
+
+      <!-- 竹竿與四片暖簾 -->
+      <div class="bamboo-pole" aria-hidden="true"></div>
+      <div class="noren-curtain" aria-label="深夜食堂暖簾">
+        <div class="noren-flap"><span class="noren-char">深</span></div>
+        <div class="noren-flap"><span class="noren-char">夜</span></div>
+        <div class="noren-flap"><span class="noren-char">食</span></div>
+        <div class="noren-flap"><span class="noren-char">堂</span></div>
+      </div>
+
+      <!-- 右赤提燈 -->
+      <div class="chochin chochin--right" aria-hidden="true">
+        <div class="chochin-cord"></div>
+        <div class="chochin-cap"></div>
+        <div class="chochin-body">や</div>
+        <div class="chochin-cap"></div>
+      </div>
+    </div>
+
+    <div class="stall-signboard">
+      <div class="hours-plaque">
+        <span class="lantern-dot"></span>
+        <span>めしや・營業時間 00:00 - 07:00</span>
+      </div>
+      <h1>深夜食堂・料理手札</h1>
+      <p class="subtitle">「菜單上只有這些，但只要我做得出來，點什麼都可以。」</p>
+    </div>
   </header>
 
+  <!-- 檜木吧檯搜尋與木札篩選列 -->
   <div class="controls-wrapper">
-    <div class="controls-bar">
+    <div class="hinoki-counter">
       <div class="top-row">
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -388,21 +685,22 @@
         </div>
         <button class="random-btn" id="randomBtn" type="button">🏮 今晚老闆隨意煮</button>
       </div>
-      <!-- 季數按鈕會由下方的 RECIPES 清單自動生成 -->
+      <!-- 季數木札按鈕會由下方的 RECIPES 清單自動生成 -->
       <div class="season-tabs" id="seasonTabs"></div>
     </div>
   </div>
 
+  <!-- 屋台木牌菜單牆 -->
   <main>
     <div class="stats-line">
       <span id="recipeCount">載入菜單中...</span>
-      <span>點擊卡片查看完整食譜與計時器</span>
+      <span>點擊木牌查看完整食譜與計時器</span>
     </div>
     <section class="recipe-grid" id="recipeGrid"></section>
   </main>
 
   <footer>
-    深夜食堂食譜典藏庫 · 持續更新中
+    深夜食堂食譜典藏庫 · 暖簾之下，總有一盞燈為你亮著
   </footer>
 
   <script>
@@ -489,11 +787,10 @@
     const randomBtnEl = document.getElementById("randomBtn");
 
     function renderSeasonTabs() {
-      // 自動從 RECIPES 抓取所有出現過的季數並由小到大排序
       const seasons = [...new Set(RECIPES.map(r => r.season))].sort((a, b) => a - b);
 
       const tabsHTML = [
-        `<button type="button" class="${currentSeason === 'ALL' ? 'active' : ''}" data-season="ALL">全部菜單 (${RECIPES.length})</button>`,
+        `<button type="button" class="${currentSeason === 'ALL' ? 'active' : ''}" data-season="ALL">全部お品書き (${RECIPES.length})</button>`,
         ...seasons.map(s => {
           const count = RECIPES.filter(r => r.season === s).length;
           return `<button type="button" class="${currentSeason === s ? 'active' : ''}" data-season="${s}">第 ${s} 季 (${count})</button>`;
@@ -515,7 +812,7 @@
         return matchSeason && matchQuery;
       });
 
-      recipeCountEl.textContent = `目前顯示 ${filtered.length} 道料理`;
+      recipeCountEl.textContent = `今夜掛牌 ${filtered.length} 道料理`;
 
       if (filtered.length === 0) {
         recipeGridEl.innerHTML = `<div class="empty-state">「今晚好像沒有這道菜呢……換個關鍵字試試看吧。」</div>`;
