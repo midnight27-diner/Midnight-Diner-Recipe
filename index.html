@@ -78,8 +78,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.72;
-      filter: blur(0.45px);
+      opacity: 0.74;
+      filter: blur(0.4px);
     }
 
     /* 遠景失焦燈籠光斑，營造電影淺景深 */
@@ -125,7 +125,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 64% 54% at 50% 47%, rgba(11, 12, 16, 0.36) 0%, rgba(11, 12, 16, 0.58) 65%, rgba(11, 12, 16, 0.94) 100%),
+        radial-gradient(ellipse 64% 54% at 50% 47%, rgba(11, 12, 16, 0.34) 0%, rgba(11, 12, 16, 0.58) 65%, rgba(11, 12, 16, 0.94) 100%),
         linear-gradient(to bottom, rgba(13, 19, 34, 0.25) 0%, transparent 28%, transparent 48%, rgba(11, 12, 16, 0.75) 80%, #0b0c10 100%);
     }
 
@@ -413,7 +413,7 @@
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 1.5rem 5rem;
+      padding: 0 1.5rem 6rem;
     }
 
     .stats-line {
@@ -557,10 +557,248 @@
 
     footer {
       text-align: center;
-      padding: 2rem 1rem 3rem;
+      padding: 2rem 1rem 4.5rem;
       color: var(--text-muted);
       font-size: 0.85rem;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* =========================================================
+       5. 右下角可收合「深夜點唱機」懸浮 YouTube 迷你播放器
+       ========================================================= */
+    .jukebox-dock {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    /* 展開時的暗色木紋和風迷你卡片 */
+    .jukebox-panel {
+      width: 304px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 220, 175, 0.025) 0px, rgba(255, 220, 175, 0.025) 2px, transparent 2px, transparent 20px),
+        linear-gradient(180deg, rgba(34, 23, 16, 0.96) 0%, rgba(18, 14, 12, 0.98) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(243, 168, 71, 0.35);
+      border-top: 3px solid #7d5438;
+      border-radius: 12px;
+      padding: 0.75rem;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(243, 168, 71, 0.16);
+      transform-origin: bottom right;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+    }
+
+    .jukebox-panel.collapsed {
+      opacity: 0;
+      transform: scale(0.92) translateY(10px);
+      visibility: hidden;
+      pointer-events: none;
+      position: absolute;
+      bottom: 3.4rem;
+      right: 0;
+    }
+
+    .jukebox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed rgba(243, 168, 71, 0.22);
+    }
+
+    .jukebox-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .jukebox-kicker {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--lantern-amber);
+    }
+
+    .jukebox-song {
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .jukebox-minimize {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(243, 168, 71, 0.25);
+      background: rgba(11, 12, 16, 0.6);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .jukebox-minimize:hover {
+      color: var(--lantern-gold);
+      border-color: var(--lantern-amber);
+      background: rgba(243, 168, 71, 0.12);
+    }
+
+    /* 符合 YouTube 規範清晰可見的 280x158px 播放器容器 */
+    .jukebox-frame-wrap {
+      width: 280px;
+      height: 158px;
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #08090c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .jukebox-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .jukebox-hint {
+      margin-top: 0.5rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-family: var(--font-serif);
+      letter-spacing: 0.04em;
+    }
+
+    /* 預設半透明暗木色膠囊按鈕「♪ 思ひで・深夜吉他」 */
+    .jukebox-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 220, 175, 0.03) 0px, rgba(255, 220, 175, 0.03) 2px, transparent 2px, transparent 16px),
+        rgba(32, 21, 15, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(243, 168, 71, 0.34);
+      border-radius: 999px;
+      padding: 0.25rem;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(243, 168, 71, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .jukebox-pill-group:hover {
+      border-color: rgba(243, 168, 71, 0.65);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(243, 168, 71, 0.25);
+    }
+
+    .jukebox-pill-group.hidden {
+      display: none;
+    }
+
+    .jukebox-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .jukebox-toggle-btn:hover {
+      color: var(--lantern-gold);
+    }
+
+    .jukebox-note-icon {
+      color: var(--lantern-amber);
+      font-size: 0.95rem;
+      text-shadow: 0 0 10px rgba(243, 168, 71, 0.7);
+      animation: noteFloat 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes noteFloat {
+      0% { transform: translateY(0); opacity: 0.85; }
+      100% { transform: translateY(-2px); opacity: 1; }
+    }
+
+    /* 膠囊右上角可點選收起的小按鈕（完全不遮擋食譜卡片） */
+    .jukebox-hide-pill {
+      width: 24px;
+      height: 24px;
+      margin-right: 0.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      background: rgba(11, 12, 16, 0.55);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .jukebox-hide-pill:hover {
+      color: var(--text-main);
+      border-color: var(--lantern-amber);
+      background: rgba(243, 168, 71, 0.15);
+    }
+
+    /* 當使用者將膠囊徹底收起後，僅在角落留一個極小巧的音符小圓點可隨時叫回 */
+    .jukebox-mini-tab {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 168, 71, 0.35);
+      background: rgba(26, 18, 13, 0.85);
+      backdrop-filter: blur(10px);
+      color: var(--lantern-amber);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .jukebox-mini-tab.visible {
+      display: grid;
+    }
+
+    .jukebox-mini-tab:hover {
+      transform: scale(1.08);
+      border-color: var(--lantern-gold);
     }
 
     @media (max-width: 600px) {
@@ -568,12 +806,20 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      .jukebox-dock {
+        right: 0.85rem;
+        bottom: 0.85rem;
+      }
+      .jukebox-panel {
+        width: 296px;
+        padding: 0.6rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- 全幅拉近嵌入式「新宿深夜小巷 × めしや居酒屋」氛圍背景頁首 -->
+  <!-- 1. 全幅拉近嵌入式「新宿深夜小巷 × めしや居酒屋」氛圍背景頁首 -->
   <header class="hero-stage">
     <div class="hero-backdrop" aria-hidden="true">
       <svg class="alley-scene-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
@@ -636,12 +882,11 @@
           </linearGradient>
         </defs>
 
-        <!-- 1. 新宿深巷兩側建築剪影與木造外牆（回憶橫丁 / Golden Gai 窄巷感） -->
+        <!-- 1. 新宿深巷兩側建築剪影與木造外牆 -->
         <g>
           <!-- 左側鄰棟窄巷建築 -->
           <rect x="0" y="0" width="245" height="510" fill="#090c14"/>
           <rect x="145" y="36" width="110" height="474" fill="#10131c"/>
-          <!-- 左側建築木板橫紋與管線剪影 -->
           <g stroke="#1b2130" stroke-width="1.5" opacity="0.55">
             <line x1="150" y1="110" x2="250" y2="110"/>
             <line x1="150" y1="165" x2="250" y2="165"/>
@@ -673,13 +918,10 @@
 
         <!-- 2. 新宿深夜高空交錯電線與電線桿剪影 -->
         <g fill="none" stroke="#080b13" opacity="0.82">
-          <!-- 左側電線桿 -->
           <rect x="132" y="0" width="12" height="480" fill="#080b12"/>
           <line x1="108" y1="46" x2="168" y2="46" stroke-width="4"/>
-          <!-- 右側電線桿 -->
           <rect x="1296" y="0" width="12" height="480" fill="#080b12"/>
           <line x1="1272" y1="54" x2="1332" y2="54" stroke-width="4"/>
-          <!-- 橫跨巷弄上空的垂墜電線 -->
           <path d="M112 46 Q720 132 1328 54" stroke-width="2.1"/>
           <path d="M118 52 Q720 148 1322 60" stroke-width="1.5"/>
           <path d="M0 18 Q480 96 1440 24" stroke-width="1.2" stroke="#1d273b" opacity="0.65"/>
@@ -690,14 +932,13 @@
           <!-- 瓦屋根（Tiled Eaves） -->
           <path d="M210 108 L268 38 H1172 L1230 108 Z" fill="url(#kawaraRoof)"/>
           <path d="M210 108 L268 38 H1172 L1230 108 Z" fill="url(#kawaraTiles)"/>
-          <!-- 瓦屋根下方深色雪松橫樑（桁・梁） -->
+          <!-- 瓦屋根下方深色雪松橫樑 -->
           <rect x="228" y="106" width="984" height="22" rx="2" fill="#17110d" stroke="#2c2018" stroke-width="1.2"/>
           <rect x="242" y="128" width="956" height="10" fill="#0f0b08"/>
 
           <!-- 居酒屋左右兩側雪松木牆面板 -->
           <rect x="246" y="138" width="118" height="350" fill="url(#darkCedar)"/>
           <rect x="1076" y="138" width="118" height="350" fill="url(#darkCedar)"/>
-          <!-- 左右木牆直條板縫 -->
           <g stroke="#0a0705" stroke-width="1.5" opacity="0.75">
             <line x1="275" y1="138" x2="275" y2="488"/>
             <line x1="305" y1="138" x2="305" y2="488"/>
@@ -707,14 +948,12 @@
             <line x1="1165" y1="138" x2="1165" y2="488"/>
           </g>
 
-          <!-- 寬闊溫暖的木格柵拉門（Sliding Wooden Lattice Doors / 格子戸） -->
+          <!-- 寬闊溫暖的木格柵拉門（格子戸） -->
           <rect x="372" y="144" width="696" height="342" fill="url(#shojiInteriorGlow)"/>
 
-          <!-- 障子紙窗後方隱約可見的吧檯與圓凳剪影（營造真實食堂溫度） -->
+          <!-- 障子紙窗後方隱約可見的吧檯與圓凳剪影 -->
           <g fill="#2b190d" opacity="0.28">
-            <!-- 室內吧檯桌面線條 -->
             <rect x="385" y="348" width="670" height="10" rx="2"/>
-            <!-- 吧檯圓凳剪影 -->
             <rect x="445" y="382" width="44" height="10" rx="4"/>
             <line x1="456" y1="392" x2="450" y2="478" stroke="#2b190d" stroke-width="5"/>
             <line x1="478" y1="392" x2="484" y2="478" stroke="#2b190d" stroke-width="5"/>
@@ -723,27 +962,24 @@
             <line x1="931" y1="392" x2="925" y2="478" stroke="#2b190d" stroke-width="5"/>
             <line x1="953" y1="392" x2="959" y2="478" stroke="#2b190d" stroke-width="5"/>
 
-            <!-- 室內吊燈微弱剪影 -->
             <line x1="590" y1="144" x2="590" y2="215" stroke="#2b190d" stroke-width="2.5"/>
             <path d="M568 215 Q590 198 612 215 Z"/>
             <line x1="850" y1="144" x2="850" y2="215" stroke="#2b190d" stroke-width="2.5"/>
             <path d="M828 215 Q850 198 872 215 Z"/>
           </g>
 
-          <!-- 四扇拉門的細緻雪松木框與格子戸（Lattice Mullions） -->
+          <!-- 四扇拉門的細緻雪松木框與格子戸 -->
           <g fill="none" stroke="#18110c">
-            <!-- 外門框與中柱 -->
             <rect x="372" y="144" width="696" height="342" stroke-width="10"/>
             <line x1="546" y1="144" x2="546" y2="486" stroke-width="7"/>
             <line x1="720" y1="144" x2="720" y2="486" stroke-width="9"/>
             <line x1="894" y1="144" x2="894" y2="486" stroke-width="7"/>
 
-            <!-- 下半部腰板（Koshita） -->
+            <!-- 下半部腰板 -->
             <rect x="376" y="376" width="688" height="108" fill="#17100c" stroke-width="4"/>
 
             <!-- 上半部玻璃格柵細木條 -->
             <g stroke-width="2.6" opacity="0.88">
-              <!-- 直格柵 -->
               <line x1="415" y1="144" x2="415" y2="376"/>
               <line x1="459" y1="144" x2="459" y2="376"/>
               <line x1="502" y1="144" x2="502" y2="376"/>
@@ -760,7 +996,6 @@
               <line x1="981" y1="144" x2="981" y2="376"/>
               <line x1="1024" y1="144" x2="1024" y2="376"/>
 
-              <!-- 橫格柵 -->
               <line x1="372" y1="192" x2="1068" y2="192"/>
               <line x1="372" y1="238" x2="1068" y2="238"/>
               <line x1="372" y1="284" x2="1068" y2="284"/>
@@ -786,12 +1021,11 @@
           <!-- 門前竹竿與大幅深靛藍「めしや」暖簾（Noren） -->
           <line x1="452" y1="158" x2="988" y2="158" stroke="#3b2d20" stroke-width="4.5" stroke-linecap="round"/>
           <g class="noren-curtain-group">
-            <!-- 三片式深靛藍暖簾布面 -->
             <rect x="476" y="158" width="154" height="136" rx="2" fill="url(#indigoNoren)" stroke="#233757" stroke-width="1"/>
             <rect x="643" y="158" width="154" height="136" rx="2" fill="url(#indigoNoren)" stroke="#233757" stroke-width="1"/>
             <rect x="810" y="158" width="154" height="136" rx="2" fill="url(#indigoNoren)" stroke="#233757" stroke-width="1"/>
 
-            <!-- 暖簾頂端穿竿布環（チチ） -->
+            <!-- 暖簾頂端穿竿布環 -->
             <g fill="#192942">
               <rect x="488" y="152" width="10" height="10" rx="1"/>
               <rect x="548" y="152" width="10" height="10" rx="1"/>
@@ -806,7 +1040,7 @@
               <rect x="942" y="152" width="10" height="10" rx="1"/>
             </g>
 
-            <!-- 暖簾上的和風書法字「め し や」 -->
+            <!-- 暖簾書法字「め し や」 -->
             <g fill="#f2e8d5" opacity="0.62" font-family="'Shippori Mincho', serif" font-weight="800" font-size="48" text-anchor="middle">
               <text x="553" y="242">め</text>
               <text x="720" y="242">し</text>
@@ -816,14 +1050,10 @@
 
           <!-- 右側屋簷下懸掛的暖琥珀紅紙提燈（Chochin） -->
           <g transform="translate(1134, 128)">
-            <!-- 放射狀暖光暈 -->
             <circle class="chochin-glow-aura" cx="0" cy="76" r="165" fill="url(#chochinHalo)"/>
-            <!-- 吊繩與上下黑漆木蓋 -->
             <line x1="0" y1="0" x2="0" y2="24" stroke="#140e0a" stroke-width="3"/>
             <rect x="-20" y="22" width="40" height="8" rx="3" fill="#120c09"/>
-            <!-- 提燈燈身 -->
             <rect x="-36" y="28" width="72" height="104" rx="34" fill="url(#chochinCore)" stroke="#ffbe6b" stroke-width="1" stroke-opacity="0.45"/>
-            <!-- 提燈竹骨橫紋 -->
             <g fill="none" stroke="#5e1910" stroke-width="1.4" opacity="0.55">
               <path d="M-33 46 Q0 52 33 46"/>
               <path d="M-36 64 Q0 70 36 64"/>
@@ -838,11 +1068,8 @@
         <!-- 4. 濕潤石板小巷地面與暖光水波倒影 -->
         <g>
           <rect x="0" y="486" width="1440" height="114" fill="#090a0e"/>
-          <!-- 門前暖光灑落石板路 -->
           <ellipse cx="720" cy="518" rx="430" ry="42" fill="url(#wetPavementReflect)"/>
-          <!-- 提燈在右側石板路上的微紅暖光倒影 -->
           <ellipse cx="1134" cy="526" rx="115" ry="26" fill="#e87938" opacity="0.14"/>
-          <!-- 石板縫隙與濕潤反光細紋 -->
           <g stroke="#f3a847" stroke-linecap="round" opacity="0.16">
             <line x1="460" y1="504" x2="980" y2="504" stroke-width="2"/>
             <line x1="510" y1="520" x2="930" y2="520" stroke-width="1.5"/>
@@ -852,14 +1079,14 @@
         </g>
       </svg>
 
-      <!-- 飄渺炊煙與微光粒子 Canvas -->
+      <!-- 飄渺炊煙與金色散景微光粒子 Canvas -->
       <canvas id="alleySteamCanvas"></canvas>
 
-      <!-- 四周暗角與底部自然溶入頁面背景的漸層遮罩 -->
+      <!-- 四周暗角與底部自然溶入 #0b0c10 夜色的漸層遮罩 -->
       <div class="hero-dissolve-mask"></div>
     </div>
 
-    <!-- 懸浮於放大背景中央的克制標題與引言 -->
+    <!-- 懸浮於放大背景中央的標題與引言 -->
     <div class="hero-content">
       <div class="hours-badge">
         <span class="lantern-dot"></span>
@@ -870,7 +1097,7 @@
     </div>
   </header>
 
-  <!-- 懸浮毛玻璃搜尋與季數篩選控制列 -->
+  <!-- 2. 懸浮毛玻璃搜尋與季數篩選控制列 -->
   <div class="controls-wrapper">
     <div class="controls-bar">
       <div class="top-row">
@@ -889,7 +1116,7 @@
     </div>
   </div>
 
-  <!-- 老闆深夜低語推薦提示橫幅 -->
+  <!-- 3. 老闆深夜低語推薦提示橫幅 -->
   <div class="master-note" id="masterNote" role="status" aria-live="polite">
     <div class="master-note-box">
       <span id="masterNoteText"></span>
@@ -897,7 +1124,7 @@
     </div>
   </div>
 
-  <!-- 菜單網格 -->
+  <!-- 4. 食譜菜單網格 -->
   <main>
     <div class="stats-line">
       <span id="recipeCount">載入菜單中...</span>
@@ -909,6 +1136,45 @@
   <footer>
     深夜食堂食譜典藏庫 · 持續更新中
   </footer>
+
+  <!-- 5. 右下角可收合「深夜點唱機」懸浮 YouTube 迷你播放器 -->
+  <aside class="jukebox-dock" aria-label="深夜點唱機背景音樂">
+    <!-- 展開的暗色木紋和風迷你卡片（含 280x158px YouTube 官方播放器） -->
+    <div class="jukebox-panel collapsed" id="jukeboxPanel" aria-hidden="true">
+      <div class="jukebox-header">
+        <div class="jukebox-meta">
+          <span class="jukebox-kicker">深夜点唱機 · BGM</span>
+          <span class="jukebox-song">思ひで — 巴田みず希 (Cover)</span>
+        </div>
+        <button type="button" class="jukebox-minimize" id="jukeboxMinimizeBtn" title="收合播放器" aria-label="收合播放器">－</button>
+      </div>
+      <div class="jukebox-frame-wrap">
+        <iframe
+          id="ytPlayerFrame"
+          width="280"
+          height="158"
+          src="https://www.youtube.com/embed/ZfsM-HqGYeg?rel=0"
+          title="思ひで / 鈴木常吉 (Cover by 巴田みず希) - 深夜食堂主題曲"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="jukebox-hint">點擊畫面播放深夜木吉他伴奏，收合後仍可繼續聆聽</p>
+    </div>
+
+    <!-- 預設精緻半透明暗木色膠囊按鈕（右上角附收起小按鈕） -->
+    <div class="jukebox-pill-group" id="jukeboxPillGroup">
+      <button type="button" class="jukebox-toggle-btn" id="jukeboxExpandBtn" aria-expanded="false" aria-controls="jukeboxPanel">
+        <span class="jukebox-note-icon" aria-hidden="true">♪</span>
+        <span>思ひで・深夜吉他</span>
+      </button>
+      <button type="button" class="jukebox-hide-pill" id="jukeboxHidePillBtn" title="縮小至角落" aria-label="縮小音樂按鈕至角落">×</button>
+    </div>
+
+    <!-- 極簡音符小圓點（當膠囊被手動收起時顯示，不遮擋任何卡片） -->
+    <button type="button" class="jukebox-mini-tab" id="jukeboxMiniTab" title="開啟深夜點唱機" aria-label="開啟深夜點唱機">♪</button>
+  </aside>
 
   <script>
     // =========================================================================
@@ -1105,7 +1371,56 @@
     renderRecipes();
 
     // =========================================================================
-    // 2. 頁首嵌入式飄渺炊煙與金色微光散景動畫
+    // 2. 右下角「深夜點唱機」可收合 YouTube 播放器控制邏輯
+    // =========================================================================
+    const jukeboxPanelEl = document.getElementById("jukeboxPanel");
+    const jukeboxPillGroupEl = document.getElementById("jukeboxPillGroup");
+    const jukeboxExpandBtnEl = document.getElementById("jukeboxExpandBtn");
+    const jukeboxMinimizeBtnEl = document.getElementById("jukeboxMinimizeBtn");
+    const jukeboxHidePillBtnEl = document.getElementById("jukeboxHidePillBtn");
+    const jukeboxMiniTabEl = document.getElementById("jukeboxMiniTab");
+
+    function openJukebox() {
+      jukeboxPanelEl.classList.remove("collapsed");
+      jukeboxPanelEl.setAttribute("aria-hidden", "false");
+      jukeboxExpandBtnEl.setAttribute("aria-expanded", "true");
+      jukeboxPillGroupEl.classList.remove("hidden");
+      jukeboxMiniTabEl.classList.remove("visible");
+    }
+
+    function collapseJukeboxToPill() {
+      jukeboxPanelEl.classList.add("collapsed");
+      jukeboxPanelEl.setAttribute("aria-hidden", "true");
+      jukeboxExpandBtnEl.setAttribute("aria-expanded", "false");
+    }
+
+    jukeboxExpandBtnEl.addEventListener("click", () => {
+      const isClosed = jukeboxPanelEl.classList.contains("collapsed");
+      if (isClosed) {
+        openJukebox();
+      } else {
+        collapseJukeboxToPill();
+      }
+    });
+
+    jukeboxMinimizeBtnEl.addEventListener("click", () => {
+      collapseJukeboxToPill();
+    });
+
+    jukeboxHidePillBtnEl.addEventListener("click", () => {
+      collapseJukeboxToPill();
+      jukeboxPillGroupEl.classList.add("hidden");
+      jukeboxMiniTabEl.classList.add("visible");
+    });
+
+    jukeboxMiniTabEl.addEventListener("click", () => {
+      jukeboxMiniTabEl.classList.remove("visible");
+      jukeboxPillGroupEl.classList.remove("hidden");
+      openJukebox();
+    });
+
+    // =========================================================================
+    // 3. 頁首嵌入式飄渺炊煙與金色微光散景動畫
     // =========================================================================
     window.addEventListener("load", () => {
       const canvas = document.getElementById("alleySteamCanvas");
