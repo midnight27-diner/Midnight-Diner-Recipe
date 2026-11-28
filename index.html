@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深夜食堂・めしや｜全季料理手札</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0d0b;
+      --bg-card: #181411;
+      --bg-card-hover: #211b17;
+      --lantern-amber: #e89b3c;
+      --lantern-glow: rgba(232, 155, 60, 0.16);
+      --noren-red: #c44536;
+      --text-main: #f4ede4;
+      --text-muted: #9e9183;
+      --border-subtle: rgba(232, 155, 60, 0.18);
+      --font-serif: 'Shippori Mincho', serif;
+      --font-sans: 'Noto Sans TC', sans-serif;
+      --radius-lg: 16px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      /* 深夜暖燈籠氛圍光暈 */
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(232, 155, 60, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(196, 69, 54, 0.08) 0%, transparent 45%);
+    }
+
+    /* 頂部暖簾與看板 */
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 2rem;
+      text-align: center;
+      position: relative;
+
+      & .noren-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.35rem 1rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        background: rgba(24, 20, 17, 0.8);
+        color: var(--lantern-amber);
+        font-family: var(--font-serif);
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 0 24px var(--lantern-glow);
+      }
+
+      & .lantern-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--lantern-amber);
+        box-shadow: 0 0 10px var(--lantern-amber);
+        animation: flicker 3.5s infinite alternate ease-in-out;
+      }
+
+      & h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: var(--text-main);
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+        margin-bottom: 0.75rem;
+      }
+
+      & .subtitle {
+        font-family: var(--font-serif);
+        color: var(--text-muted);
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+        max-width: 540px;
+        margin: 0 auto;
+      }
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.92); }
+    }
+
+    /* 搜尋與季數篩選控制列 */
+    .controls-wrapper {
+      position: sticky;
+      top: 1rem;
+      z-index: 20;
+      max-width: 1120px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .controls-bar {
+      background: rgba(24, 20, 17, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+
+      & .search-box {
+        flex: 1;
+        min-width: 220px;
+        position: relative;
+
+        & input {
+          width: 100%;
+          padding: 0.7rem 1rem 0.7rem 2.5rem;
+          background: rgba(15, 13, 11, 0.85);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: var(--radius-sm);
+          color: var(--text-main);
+          font-size: 0.95rem;
+          font-family: inherit;
+          transition: border-color 0.25s, box-shadow 0.25s;
+
+          &:focus {
+            outline: none;
+            border-color: var(--lantern-amber);
+            box-shadow: 0 0 0 3px var(--lantern-glow);
+          }
+        }
+
+        & svg {
+          position: absolute;
+          left: 0.85rem;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--text-muted);
+          pointer-events: none;
+        }
+      }
+
+      & .random-btn {
+        padding: 0.7rem 1.2rem;
+        background: linear-gradient(135deg, var(--noren-red), #9e3326);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: transform 0.2s, filter 0.2s;
+        white-space: nowrap;
+
+        &:hover {
+          transform: translateY(-1px);
+          filter: brightness(1.1);
+        }
+      }
+    }
+
+    .season-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar { display: none; }
+
+      & button {
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-serif);
+        font-size: 0.9rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+
+        &:hover {
+          color: var(--text-main);
+          border-color: var(--border-subtle);
+        }
+
+        &.active {
+          background: var(--lantern-amber);
+          color: #14100c;
+          font-weight: 700;
+          border-color: var(--lantern-amber);
+          box-shadow: 0 0 16px var(--lantern-glow);
+        }
+      }
+    }
+
+    /* 菜單網格 */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    .stats-line {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .recipe-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  background-color 0.3s ease,
+                  box-shadow 0.3s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--lantern-amber), transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+        background: var(--bg-card-hover);
+        border-color: var(--border-subtle);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px var(--lantern-glow);
+
+        &::before { opacity: 1; }
+      }
+
+      &.highlight-pick {
+        border-color: var(--lantern-amber);
+        box-shadow: 0 0 32px rgba(232, 155, 60, 0.35);
+      }
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+
+      & .ep-badge {
+        color: var(--lantern-amber);
+        font-family: var(--font-serif);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        background: rgba(232, 155, 60, 0.1);
+        padding: 0.2rem 0.65rem;
+        border-radius: 6px;
+      }
+
+      & .cook-time {
+        color: var(--text-muted);
+      }
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card-quote {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      padding-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+
+      & .ingredients-preview {
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      & .read-more {
+        color: var(--lantern-amber);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="noren-badge">
+      <span class="lantern-dot"></span>
+      <span>めしや・營業時間 00:00 - 07:00</span>
+    </div>
+    <h1>深夜食堂・料理手札</h1>
+    <p class="subtitle">「菜單上只有這些，但只要我做得出來，點什麼都可以。」</p>
+  </header>
+
+  <div class="controls-wrapper">
+    <div class="controls-bar">
+      <div class="top-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="搜尋菜名、食材（例如：香腸、奶油、豚汁）..." />
+        </div>
+        <button class="random-btn" id="randomBtn" type="button">🏮 今晚老闆隨意煮</button>
+      </div>
+      <!-- 季數按鈕會由下方的 RECIPES 清單自動生成 -->
+      <div class="season-tabs" id="seasonTabs"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="stats-line">
+      <span id="recipeCount">載入菜單中...</span>
+      <span>點擊卡片查看完整食譜與計時器</span>
+    </div>
+    <section class="recipe-grid" id="recipeGrid"></section>
+  </main>
+
+  <footer>
+    深夜食堂食譜典藏庫 · 持續更新中
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 【你的食譜資料庫】日後每次有新食譜，只要在陣列最上方複製貼上一筆即可！
+    // 支援第 1~6 季，未來新增 season: 7, 8... 網頁會自動長出對應的季數分頁！
+    // =========================================================================
+    const RECIPES = [
+      {
+        season: 1,
+        episode: "第 01 夜",
+        title: "紅色章魚香腸＆甜味玉子燒",
+        time: "15 分鐘",
+        ingredients: "紅色熱狗腸、雞蛋、砂糖、味醂、高湯",
+        quote: "黑道大哥阿龍與酒吧媽媽桑小壽壽的定番料理，簡單卻讓人想起初心。",
+        file: "recipes/s01e01-red-sausage.html"
+      },
+      {
+        season: 1,
+        episode: "第 02 夜",
+        title: "深夜貓飯（柴魚醬油拌飯）",
+        time: "5 分鐘",
+        ingredients: "熱白飯、現刨柴魚片、日式醬油",
+        quote: "剛炊好的滾燙白飯，撒上會跳舞的柴魚片，淋一圈醬油就是歌姬的靈魂慰藉。",
+        file: "recipes/s01e02-cat-rice.html"
+      },
+      {
+        season: 2,
+        episode: "第 11 夜",
+        title: "再次煎紅香腸（加量版）",
+        time: "15 分鐘",
+        ingredients: "紅色熱狗腸、高麗菜絲、美乃滋",
+        quote: "重逢的老友與不變的滋味，切出八隻腳的章魚依舊酥脆多汁。",
+        file: "recipes/s02e01-sausage-again.html"
+      },
+      {
+        season: 3,
+        episode: "第 21 夜",
+        title: "肉末馬鈴薯可樂餅",
+        time: "35 分鐘",
+        ingredients: "男爵馬鈴薯、豬絞肉、洋蔥、麵包粉、中濃醬",
+        quote: "剛炸起鍋的酥脆外衣，咬下是鬆軟綿密的馬鈴薯甜香。",
+        file: "recipes/s03e01-croquette.html"
+      },
+      {
+        season: 4,
+        episode: "第 31 夜",
+        title: "湯麵（タンメン）",
+        time: "20 分鐘",
+        ingredients: "中華拉麵、高麗菜、豆芽菜、豬五花、雞骨高湯",
+        quote: "大火快炒蔬菜鎖住清甜，再沖入熱騰騰的湯頭，暖胃又暖心。",
+        file: "recipes/s04e01-tanmen.html"
+      },
+      {
+        season: 5,
+        episode: "第 41 夜",
+        title: "雞蛋三明治",
+        time: "15 分鐘",
+        ingredients: "厚片白吐司、水煮蛋、日式美乃滋、黃芥末奶油",
+        quote: "去邊的柔軟吐司夾著濃郁蛋沙拉，陪伴無數個加班後的凌晨。",
+        file: "recipes/s05e01-egg-sandwich.html"
+      },
+      {
+        season: 6,
+        episode: "第 51 夜",
+        title: "招牌豬肉味噌湯（豚汁）",
+        time: "30 分鐘",
+        ingredients: "豬五花薄片、白蘿蔔、紅蘿蔔、牛蒡、蒟蒻、紅白味噌",
+        quote: "深夜食堂唯一寫在牆上的固定料理，也是整間店的靈魂所在。",
+        file: "recipes/s06e01-tonjiru.html"
+      }
+    ];
+
+    // =========================================================================
+    // 以下為自動渲染與互動邏輯（無需手動修改）
+    // =========================================================================
+    let currentSeason = "ALL";
+    let searchQuery = "";
+
+    const seasonTabsEl = document.getElementById("seasonTabs");
+    const recipeGridEl = document.getElementById("recipeGrid");
+    const recipeCountEl = document.getElementById("recipeCount");
+    const searchInputEl = document.getElementById("searchInput");
+    const randomBtnEl = document.getElementById("randomBtn");
+
+    function renderSeasonTabs() {
+      // 自動從 RECIPES 抓取所有出現過的季數並由小到大排序
+      const seasons = [...new Set(RECIPES.map(r => r.season))].sort((a, b) => a - b);
+
+      const tabsHTML = [
+        `<button type="button" class="${currentSeason === 'ALL' ? 'active' : ''}" data-season="ALL">全部菜單 (${RECIPES.length})</button>`,
+        ...seasons.map(s => {
+          const count = RECIPES.filter(r => r.season === s).length;
+          return `<button type="button" class="${currentSeason === s ? 'active' : ''}" data-season="${s}">第 ${s} 季 (${count})</button>`;
+        })
+      ].join("");
+
+      seasonTabsEl.innerHTML = tabsHTML;
+    }
+
+    function renderRecipes() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = RECIPES.filter(recipe => {
+        const matchSeason = currentSeason === "ALL" || recipe.season === Number(currentSeason);
+        const matchQuery = !q ||
+          recipe.title.toLowerCase().includes(q) ||
+          recipe.ingredients.toLowerCase().includes(q) ||
+          recipe.episode.toLowerCase().includes(q) ||
+          recipe.quote.toLowerCase().includes(q);
+        return matchSeason && matchQuery;
+      });
+
+      recipeCountEl.textContent = `目前顯示 ${filtered.length} 道料理`;
+
+      if (filtered.length === 0) {
+        recipeGridEl.innerHTML = `<div class="empty-state">「今晚好像沒有這道菜呢……換個關鍵字試試看吧。」</div>`;
+        return;
+      }
+
+      recipeGridEl.innerHTML = filtered.map((recipe, idx) => `
+        <a href="${recipe.file}" class="recipe-card" data-index="${idx}">
+          <div>
+            <div class="card-meta">
+              <span class="ep-badge">第 ${recipe.season} 季 · ${recipe.episode}</span>
+              <span class="cook-time">⏱ ${recipe.time}</span>
+            </div>
+            <h2 class="card-title">${recipe.title}</h2>
+            <p class="card-quote">${recipe.quote}</p>
+          </div>
+          <div class="card-footer">
+            <span class="ingredients-preview">食材：${recipe.ingredients}</span>
+            <span class="read-more">看作法 →</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    // 季數切換事件
+    seasonTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      currentSeason = btn.dataset.season;
+      renderSeasonTabs();
+      renderRecipes();
+    });
+
+    // 即時搜尋事件
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderRecipes();
+    });
+
+    // 老闆隨意煮（隨機挑選並捲動高亮）
+    randomBtnEl.addEventListener("click", () => {
+      currentSeason = "ALL";
+      searchQuery = "";
+      searchInputEl.value = "";
+      renderSeasonTabs();
+      renderRecipes();
+
+      const cards = document.querySelectorAll(".recipe-card");
+      if (!cards.length) return;
+      cards.forEach(c => c.classList.remove("highlight-pick"));
+
+      const randomCard = cards[Math.floor(Math.random() * cards.length)];
+      randomCard.classList.add("highlight-pick");
+      randomCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // 初始化
+    renderSeasonTabs();
+    renderRecipes();
+  </script>
+</body>
+</html>

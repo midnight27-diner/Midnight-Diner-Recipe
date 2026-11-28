@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171f25">
+  <title>第＿夜・料理名稱｜深夜食堂食譜</title>
+  <!-- 全站共用樣式，改這支 CSS 就會同步更新所有頁面 -->
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#recipe">跳至食譜</a>
+  <header class="night">
+    <nav class="wrap" aria-label="網站導覽">
+      <div class="brand"><span class="seal" aria-hidden="true">夜</span><b>深夜食堂食譜</b></div>
+      <a href="../index.html">← 返回菜單</a>
+    </nav>
+    <div class="wrap hero">
+      <div>
+        <p class="label">Season 01 &nbsp; / &nbsp; 第＿夜</p>
+        <h1>主菜名稱<span><i>＆</i> 副菜或特色</span></h1>
+        <p class="jp" lang="ja">ここに日本語のサブタイトルを入れる。</p>
+        <div class="facts"><span>◷ &nbsp;10 分鐘</span><span>新手友善</span></div>
+      </div>
+      <figure class="art scene">
+        <!-- 將 AI 生成的封面主視覺圖存成 ../images/s01eXX/cover.jpg -->
+        <img src="../images/s01e01/cover.jpg" alt="料理成品與深夜食堂木吧檯插畫">
+        <figcaption><span>今夜の一皿</span><span>食堂手帖 ── 00</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="recipe" tabindex="-1">
+    <div class="wrap">
+      <blockquote>
+        「在這裡填寫這道料理的故事金句或老闆的開場白。」
+      </blockquote>
+      <div class="layout">
+        <!-- 左欄：準備食材（預設為 2 人份基準，data-base 填寫 2 人份數量） -->
+        <section class="card" aria-labelledby="ingredients">
+          <p class="label">食堂手帖 / Ingredients</p>
+          <h2 id="ingredients">準備食材</h2>
+          <div class="servings" role="group" aria-label="調整食譜份量">
+            <button type="button" data-size="1" aria-pressed="false">1 人份</button>
+            <button type="button" data-size="2" aria-pressed="true">2 人份</button>
+            <button type="button" data-size="4" aria-pressed="false">4 人份</button>
+          </div>
+          <dl>
+            <div><dt>主要食材 A</dt><dd data-base="2" data-unit="份">2 份</dd></div>
+            <div><dt>調味料 B<small>補充說明</small></dt><dd data-base="1" data-unit="大匙">1 大匙</dd></div>
+            <div><dt>常備油鹽</dt><dd>少許</dd></div>
+          </dl>
+          <p class="pair">佐餐推薦 ｜ 冰清酒、熱麥茶</p>
+        </section>
+
+        <!-- 右欄：圖文料理步驟（上方圖片，下方文字） -->
+        <section aria-labelledby="method">
+          <p class="label">吧檯筆記 / Method</p>
+          <h2 id="method">料理步驟</h2>
+          <ol class="step-list">
+            <!-- 步驟 01 -->
+            <li>
+              <figure class="step-card">
+                <div class="step-visual">
+                  <img src="../images/s01e01/step-01.jpg" alt="步驟一插畫說明">
+                </div>
+                <figcaption class="step-caption">
+                  <div class="step-meta">
+                    <span class="step-badge"><span class="kanji-stamp" aria-hidden="true">壱</span><span class="step-num">STEP 01</span></span>
+                    <span class="step-jp" lang="ja">下ごしらえ</span>
+                  </div>
+                  <h3>步驟一標題</h3>
+                  <p>在這裡寫下步驟一的詳細做法說明。</p>
+                </figcaption>
+              </figure>
+            </li>
+
+            <!-- 步驟 02（需要計時器時可保留 button.timer） -->
+            <li>
+              <figure class="step-card">
+                <div class="step-visual">
+                  <img src="../images/s01e01/step-02.jpg" alt="步驟二插畫說明" loading="lazy">
+                </div>
+                <figcaption class="step-caption">
+                  <div class="step-meta">
+                    <span class="step-badge"><span class="kanji-stamp" aria-hidden="true">弐</span><span class="step-num">STEP 02</span></span>
+                    <span class="step-jp" lang="ja">火加減</span>
+                  </div>
+                  <h3>步驟二標題</h3>
+                  <p>在這裡寫下步驟二的詳細做法說明。</p>
+                  <button type="button" class="timer" data-seconds="120" data-name="料理">◷ 啟動計時 · 02:00</button>
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+
+          <aside class="note">
+            <h3>老闆的深夜叮嚀</h3>
+            <p>在這裡寫下料理成敗的小訣竅或擺盤建議。</p>
+          </aside>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>深夜食堂食譜 &nbsp; · &nbsp; 第一季 第＿夜</footer>
+  <div id="status" class="sr" role="status"></div>
+
+  <!-- 全站共用互動功能 -->
+  <script src="../assets/recipe.js"></script>
+</body>
+</html>

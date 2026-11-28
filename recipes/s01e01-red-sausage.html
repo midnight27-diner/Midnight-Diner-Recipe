@@ -1,0 +1,513 @@
+
+
+
+「HTML」圖示
+s01e01-red-sausage_2-v2
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171f25">
+  <title>第一夜・紅色章魚香腸與甜味玉子燒｜深夜食堂食譜</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --night: #171f25;
+      --ink: #302923;
+      --muted: #6c6053;
+      --paper: #f7efdf;
+      --card: #fffaf0;
+      --rule: #cfc1aa;
+      --red: #933e30;
+      --amber: #edc388;
+      --serif: "Songti TC", "Noto Serif TC", "Yu Mincho", "PMingLiU", serif;
+      --sans: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--ink);
+      font: 1rem/1.7 var(--sans);
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid #2588ad; outline-offset: 4px; }
+    .wrap { width: min(1120px, 90%); margin-inline: auto; }
+    .skip {
+      position: absolute; left: 1rem; top: -6rem; z-index: 5;
+      padding: .5rem 1rem; background: white; color: black;
+    }
+    .skip:focus { top: 1rem; }
+    .night {
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 85% 0%, #77503638, transparent 42%),
+        repeating-linear-gradient(90deg, transparent 0 3px, #ffffff02 3px 4px),
+        var(--night);
+      border-top: 4px solid var(--red);
+    }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-block: 1.15rem; border-bottom: 1px solid #ffffff24;
+    }
+    .brand { display: flex; align-items: center; gap: .65rem; }
+    .seal {
+      display: grid; place-items: center; width: 2rem; height: 2rem;
+      border: 1px solid #cc8064; color: #efae90;
+      font: bold 1.2rem var(--serif); transform: rotate(-4deg);
+    }
+    .brand b { font: 600 1.08rem var(--serif); letter-spacing: .15em; }
+    nav a { color: #e3d4bd; font-size: .86rem; padding: .4rem 0; }
+    nav a:hover { color: white; text-decoration: underline; }
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(1rem, 4vw, 4rem); align-items: center;
+      padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    }
+    .label {
+      margin: 0; color: var(--red); font: 700 .71rem/1.5 var(--sans);
+      letter-spacing: .19em; text-transform: uppercase;
+    }
+    .night .label { color: var(--amber); }
+    h1, h2, h3, blockquote { font-family: var(--serif); }
+    h1 {
+      font-size: clamp(2.6rem, 5.1vw, 4.7rem);
+      line-height: 1.22; letter-spacing: -.045em; margin: .75rem 0;
+    }
+    h1 span { display: block; color: #efd8b7; }
+    h1 i { font-weight: 400; font-size: .58em; vertical-align: .12em; }
+    .jp { color: #c9b8a2; font: .9rem var(--serif); letter-spacing: .07em; }
+    .facts { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.8rem; }
+    .facts span {
+      padding: .28rem .8rem; border: 1px solid #ffffff37;
+      border-radius: 99px; color: #eee1cf; font-size: .85rem;
+    }
+    figure { margin: 0; }
+    .scene {
+      overflow: hidden; border: 1px solid #d5b98b55; border-radius: 6rem 6rem .3rem .3rem;
+      background: #253037; box-shadow: 0 1.5rem 3rem #0003;
+    }
+    .scene svg { display: block; width: 100%; height: auto; }
+    .scene figcaption {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: .6rem 1rem; background: #22292c; color: #e0cdb1;
+      font: .76rem/1.5 var(--serif); letter-spacing: .1em;
+    }
+    main {
+      background-color: var(--paper);
+      background-image: radial-gradient(#8c75551c .65px, transparent .8px);
+      background-size: 5px 5px;
+      padding: clamp(2.5rem, 5vw, 5rem) 0;
+    }
+    blockquote {
+      max-width: 49rem; margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+      padding-left: 1.4rem; border-left: 3px solid var(--red);
+      font-size: clamp(1.08rem, 2vw, 1.4rem); line-height: 1.9;
+    }
+    .layout { display: grid; grid-template-columns: minmax(250px, .82fr) 1.5fr; gap: 6%; align-items: start; }
+    .card {
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--red);
+      padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 4px 5px 0 #d5c8b44d;
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.3; margin: .35rem 0 1rem; }
+    .servings {
+      display: flex; gap: .25rem; padding: .24rem;
+      border: 1px solid var(--rule); border-radius: .4rem;
+    }
+    .servings button {
+      flex: 1; border: 0; background: transparent; color: var(--ink);
+      border-radius: .2rem; min-height: 40px; font-size: .88rem;
+    }
+    .servings button[aria-pressed="true"] { background: var(--night); color: white; }
+    dl { margin: 1.1rem 0 0; }
+    dl div {
+      display: flex; justify-content: space-between; align-items: baseline; gap: .8rem;
+      padding: .72rem 0; border-bottom: 1px dotted var(--rule);
+    }
+    dl div:last-child { border: 0; }
+    dd { margin: 0; flex-shrink: 0; font-weight: 650; }
+    dt small { display: block; color: var(--muted); }
+    .pair { margin: 1.2rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+
+    /* 日式圖文步驟卡片：圖片在上，文字在圖片下方 */
+    .step-list {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1.75rem;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid #cbbba0;
+      border-radius: .5rem;
+      overflow: hidden;
+      box-shadow: 4px 6px 0 #d5c8b455;
+    }
+    .step-visual {
+      position: relative;
+      background: #f3e7d1;
+      border-bottom: 1px solid #d4c4a8;
+      padding: .65rem;
+    }
+    .step-visual::after {
+      content: "";
+      position: absolute;
+      inset: .4rem;
+      border: 1px solid #b59e7d66;
+      pointer-events: none;
+    }
+    .step-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .25rem;
+    }
+    .step-caption {
+      padding: 1.25rem 1.45rem 1.4rem;
+      background: linear-gradient(180deg, #fffdf8 0%, #fcf4e4 100%);
+    }
+    .step-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .55rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px dashed #d6c6ad;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .kanji-stamp {
+      display: inline-grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border: 1.5px solid var(--red);
+      border-radius: .2rem;
+      color: var(--red);
+      font: 700 .92rem/1 var(--serif);
+      transform: rotate(-3deg);
+      background: #fff6f2;
+    }
+    .step-num {
+      font: 700 .75rem/1.4 var(--sans);
+      letter-spacing: .16em;
+      color: var(--red);
+    }
+    .step-jp {
+      font: .82rem/1.4 var(--serif);
+      color: #7c6752;
+      letter-spacing: .12em;
+    }
+    .step-caption h3 {
+      margin: 0 0 .45rem;
+      font-size: 1.32rem;
+      color: var(--ink);
+    }
+    .step-caption p {
+      margin: 0;
+      color: #51463c;
+      line-height: 1.8;
+    }
+    .timer {
+      margin-top: .95rem; min-height: 42px; padding: .42rem .95rem;
+      border: 1px solid #aa7b65; border-radius: 2rem; background: #fffaf1;
+      color: #813d2d; font-size: .85rem; font-variant-numeric: tabular-nums;
+      transition: background .2s ease;
+    }
+    .timer:hover, .timer.running { background: #f1e0cc; }
+    .note {
+      padding: 1.3rem 1.5rem; background: #ebe0ca;
+      border-left: 3px solid #916640; margin-top: 1.75rem;
+    }
+    .note h3 { margin: 0; font-size: 1.18rem; }
+    .note p { margin: .4rem 0 0; }
+    footer { color: #cdbda8; text-align: center; padding: 1.6rem; font: .9rem var(--serif); letter-spacing: .13em; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 760px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .card { position: static; max-height: none; overflow-y: visible; }
+      .hero { gap: 1.7rem; }
+      .layout { gap: 2.5rem; }
+      .art { width: min(100%, 32rem); margin-inline: auto; }
+      .scene { border-radius: 3rem 3rem .3rem .3rem; }
+      .facts { margin-top: 1rem; }
+      .step-caption { padding: 1.05rem 1.15rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#recipe">跳至食譜</a>
+  <header class="night">
+    <nav class="wrap" aria-label="網站導覽">
+      <div class="brand"><span class="seal" aria-hidden="true">夜</span><b>深夜食堂食譜</b></div>
+      <a href="../index.html">← 返回菜單</a>
+    </nav>
+    <div class="wrap hero">
+      <div>
+        <p class="label">Season 01 &nbsp; / &nbsp; 第一夜</p>
+        <h1>紅色章魚香腸<span><i>＆</i> 甜味玉子燒</span></h1>
+        <p class="jp" lang="ja">赤いタコさんウインナーと、甘い卵焼き。</p>
+        <div class="facts"><span>◷ &nbsp;15 分鐘</span><span>新手友善</span></div>
+      </div>
+      <figure class="art scene">
+        <svg viewBox="0 0 560 340" role="img" aria-labelledby="art-title">
+          <title id="art-title">暖簾與紙燈籠下的木吧檯，陶盤上盛著章魚香腸和金黃色玉子燒</title>
+          <defs>
+            <radialGradient id="glow">
+              <stop stop-color="#f6b869" stop-opacity=".65"/>
+              <stop offset="1" stop-color="#f6b869" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="wood" x2=".9" y2="1">
+              <stop stop-color="#926043"/><stop offset="1" stop-color="#45302a"/>
+            </linearGradient>
+            <linearGradient id="egg" x2="0" y2="1">
+              <stop stop-color="#ffe79b"/><stop offset="1" stop-color="#e1a647"/>
+            </linearGradient>
+            <linearGradient id="skin">
+              <stop stop-color="#aa392d"/><stop offset=".45" stop-color="#ee7453"/>
+              <stop offset="1" stop-color="#b73e30"/>
+            </linearGradient>
+            <g id="octopus">
+              <g fill="none" stroke="#ad4131" stroke-width="9" stroke-linecap="round">
+                <path d="M-12 3q-8 17-21 10M-8 5q-4 24-17 21M0 6q0 25-9 26M7 5q5 24 15 21M12 2q11 17 20 9"/>
+              </g>
+              <rect x="-17" y="-34" width="34" height="52" rx="17" fill="url(#skin)"/>
+              <path d="M-9-20q1-7 6-8" fill="none" stroke="#ffa181" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g id="slice">
+              <path d="M0 0l20-11 47 6-16 13z" fill="#f5cd71"/>
+              <path d="M51 8l16-13-2 27-16 14z" fill="#bd8138"/>
+              <path d="M0 0q23-4 51 8l-2 28q-23 4-49-8z" fill="url(#egg)"/>
+              <path d="M6 11q15-6 35 4l-1 12q-12 2-25-5l1-6 15 3" fill="none" stroke="#c28b42" stroke-width="2"/>
+            </g>
+          </defs>
+          <rect width="560" height="340" fill="#263238"/>
+          <g fill="#333e43" stroke="#17252a" stroke-width="4">
+            <path d="M0 0h135v113q-64 11-135 0z"/>
+            <path d="M138 0h135v115q-64 10-135-2z"/>
+            <path d="M276 0h135v111q-64 12-135 2z"/>
+          </g>
+          <circle cx="466" cy="78" r="115" fill="url(#glow)"/>
+          <path d="M466 0v34" stroke="#221f20" stroke-width="4"/>
+          <rect x="439" y="32" width="54" height="84" rx="24" fill="#eda35f"/>
+          <g fill="none" stroke="#a55c3c" stroke-width="2">
+            <path d="M444 46q22 5 44 0m-48 14q26 5 52 0m-53 15q27 5 54 0m-52 15q26 5 50 0m-45 13q20 4 39 0"/>
+          </g>
+          <path d="M452 32h28m-28 83h28" stroke="#49342b" stroke-width="6"/>
+          <path d="M0 164l560-17v193H0z" fill="url(#wood)"/>
+          <g stroke="#382721" opacity=".38">
+            <path d="M0 206l560-34M0 271l560-56M90 340l470-73"/>
+          </g>
+          <ellipse cx="285" cy="254" rx="192" ry="53" fill="#302726" opacity=".55"/>
+          <ellipse cx="278" cy="238" rx="193" ry="57" fill="#abb3a6"/>
+          <ellipse cx="278" cy="232" rx="194" ry="57" fill="#ece4cf"/>
+          <ellipse cx="278" cy="232" rx="178" ry="47" fill="none" stroke="#657c7b" stroke-width="2"/>
+          <g fill="none" stroke-linecap="round" stroke-width="4">
+            <path d="M244 218q23-50 44-18t31 4m-64 9q23-48 46-10m-28 11q24-45 46-12" stroke="#929f76"/>
+            <path d="M246 216q24-31 42-15t38 4m-64 11q16-31 39-12" stroke="#bcc69a"/>
+          </g>
+          <use href="#octopus" transform="translate(193 212) rotate(-16) scale(.86)"/>
+          <use href="#octopus" transform="translate(232 229) rotate(12)"/>
+          <use href="#octopus" transform="translate(166 236) rotate(-19) scale(.8)"/>
+          <use href="#slice" transform="translate(339 200) rotate(-6)"/>
+          <use href="#slice" transform="translate(318 213) rotate(-6)"/>
+          <use href="#slice" transform="translate(296 226) rotate(-6)"/>
+          <path d="M321 312l185-43m-180 52l183-45" fill="none" stroke="#dcb585" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <figcaption><span>今夜の一皿</span><span>食堂手帖 ── 01</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="recipe" tabindex="-1">
+    <div class="wrap">
+      <blockquote>
+        「紅色香腸一定要切成章魚的形狀，玉子燒則要帶點懷念的甜味。不管在外面多威風，回到這裡，大家想吃的終究是記憶裡的味道。」
+      </blockquote>
+      <div class="layout">
+        <section class="card" aria-labelledby="ingredients">
+          <p class="label">食堂手帖 / Ingredients</p>
+          <h2 id="ingredients">準備食材</h2>
+          <div class="servings" role="group" aria-label="調整食譜份量">
+            <button type="button" data-size="1" aria-pressed="false">1 人份</button>
+            <button type="button" data-size="2" aria-pressed="true">2 人份</button>
+            <button type="button" data-size="4" aria-pressed="false">4 人份</button>
+          </div>
+          <dl>
+            <div><dt>紅色小熱狗腸</dt><dd data-base="5" data-unit="條">5 條</dd></div>
+            <div><dt>常溫雞蛋</dt><dd data-base="3" data-unit="顆">3 顆</dd></div>
+            <div><dt>上白糖<small>或細砂糖</small></dt><dd data-base="1.5" data-unit="大匙">1.5 大匙</dd></div>
+            <div><dt>日式高湯<small>或水</small></dt><dd data-base="2" data-unit="大匙">2 大匙</dd></div>
+            <div><dt>味醂</dt><dd data-base="1" data-unit="小匙">1 小匙</dd></div>
+            <div><dt>鹽</dt><dd>極少許</dd></div>
+            <div><dt>煎鍋用油</dt><dd>少許</dd></div>
+            <div><dt>高麗菜絲、美乃滋</dt><dd>適量</dd></div>
+          </dl>
+          <p class="pair">佐餐推薦 ｜ 冰清酒、生啤酒</p>
+        </section>
+
+        <section aria-labelledby="method">
+          <p class="label">吧檯筆記 / Method</p>
+          <h2 id="method">料理步驟</h2>
+          <ol class="step-list">
+            <!-- 步驟 01 -->
+            <li>
+              <figure class="step-card">
+                <div class="step-visual">
+                  <img src="../images/s01e01/step-01.jpg"
+                       alt="在檜木砧板上用廚刀將紅色小香腸一端切出八隻章魚腳，頂端保留約 1.5 公分作為章魚頭">
+                </div>
+                <figcaption class="step-caption">
+                  <div class="step-meta">
+                    <span class="step-badge"><span class="kanji-stamp" aria-hidden="true">壱</span><span class="step-num">STEP 01</span></span>
+                    <span class="step-jp" lang="ja">包丁の入れ方</span>
+                  </div>
+                  <h3>切出八隻章魚腳</h3>
+                  <p>在香腸一端切出十字，再沿兩條對角線各切一刀，分出八隻腳。另一端保留約 1.5 公分不切，那是章魚的頭。</p>
+                </figcaption>
+              </figure>
+            </li>
+
+            <!-- 步驟 02 -->
+            <li>
+              <figure class="step-card">
+                <div class="step-visual">
+                  <img src="../images/s01e01/step-02.jpg"
+                       alt="以中小火在黑鐵平底鍋中慢煎紅色香腸，八隻章魚腳向外捲起並帶微焦色"
+                       loading="lazy">
+                </div>
+                <figcaption class="step-caption">
+                  <div class="step-meta">
+                    <span class="step-badge"><span class="kanji-stamp" aria-hidden="true">弐</span><span class="step-num">STEP 02</span></span>
+                    <span class="step-jp" lang="ja">弱火でじっくり</span>
+                  </div>
+                  <h3>等章魚腳慢慢張開</h3>
+                  <p>平底鍋抹少許油，以中小火慢煎香腸。待八隻腳向外捲起、邊緣略帶焦色，就可以起鍋了。</p>
+                  <button type="button" class="timer" data-seconds="120" data-name="香腸">◷ 啟動計時 · 02:00</button>
+                </figcaption>
+              </figure>
+            </li>
+
+            <!-- 步驟 03 -->
+            <li>
+              <figure class="step-card">
+                <div class="step-visual">
+                  <img src="../images/s01e01/step-03.jpg"
+                       alt="在日式藍邊陶碗中用竹筷左右劃開雞蛋，與糖、日式高湯、味醂和鹽輕輕拌勻"
+                       loading="lazy">
+                </div>
+                <figcaption class="step-caption">
+                  <div class="step-meta">
+                    <span class="step-badge"><span class="kanji-stamp" aria-hidden="true">参</span><span class="step-num">STEP 03</span></span>
+                    <span class="step-jp" lang="ja">卵液をほぐす</span>
+                  </div>
+                  <h3>調一碗關東風甜蛋液</h3>
+                  <p>用筷子左右劃開雞蛋，不要打出太多泡沫。加入糖、高湯、味醂與極少許鹽，輕輕拌勻。</p>
+                </figcaption>
+              </figure>
+            </li>
+
+            <!-- 步驟 04 -->
+            <li>
+              <figure class="step-card">
+                <div class="step-visual">
+                  <img src="../images/s01e01/step-04.jpg"
+                       alt="在長方形玉子燒鍋中分三次倒入蛋液，趁半熟從遠端往自己一層層捲起"
+                       loading="lazy">
+                </div>
+                <figcaption class="step-caption">
+                  <div class="step-meta">
+                    <span class="step-badge"><span class="kanji-stamp" aria-hidden="true">肆</span><span class="step-num">STEP 04</span></span>
+                    <span class="step-jp" lang="ja">三度に分けて巻く</span>
+                  </div>
+                  <h3>趁半熟，一層層捲起</h3>
+                  <p>玉子燒鍋薄薄抹油，倒入三分之一蛋液。半熟時從遠端往自己捲起，再推回遠端。補油、倒入下一份蛋液，輕抬蛋捲讓蛋液流到下方。分三次煎捲，直到蛋液用完。</p>
+                  <button type="button" class="timer" data-seconds="180" data-name="玉子燒">◷ 啟動計時 · 03:00</button>
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+
+          <aside class="note">
+            <h3>老闆的深夜叮嚀</h3>
+            <p>煎香腸別心急。火太大，腳還沒張開，外皮就先焦了。玉子燒起鍋後，在竹簾或廚房紙巾上靜置一分鐘再切，切面才漂亮。</p>
+          </aside>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>深夜食堂食譜 &nbsp; · &nbsp; 第一季 第一夜</footer>
+  <div id="status" class="sr" role="status"></div>
+
+  <script>
+    const status = document.querySelector("#status");
+    const sizes = document.querySelectorAll("[data-size]");
+
+    sizes.forEach(button => {
+      button.addEventListener("click", () => {
+        const size = Number(button.dataset.size);
+        sizes.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        document.querySelectorAll("[data-base]").forEach(item => {
+          item.textContent = `${Number(item.dataset.base) * size / 2} ${item.dataset.unit}`;
+        });
+        status.textContent = `已調整為 ${size} 人份。`;
+      });
+    });
+
+    function clock(seconds) {
+      return [Math.floor(seconds / 60), seconds % 60]
+        .map(n => String(n).padStart(2, "0")).join(":");
+    }
+
+    document.querySelectorAll(".timer").forEach(button => {
+      const duration = Number(button.dataset.seconds);
+      const name = button.dataset.name;
+      const initial = button.textContent;
+      let interval = null;
+
+      function stop() {
+        clearInterval(interval);
+        interval = null;
+        button.classList.remove("running");
+      }
+
+      button.addEventListener("click", () => {
+        if (interval !== null) {
+          stop();
+          button.textContent = initial;
+          status.textContent = `已取消${name}計時。`;
+          return;
+        }
+        const deadline = Date.now() + duration * 1000;
+        function tick() {
+          const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+          if (left > 0) {
+            button.textContent = `◷ ${clock(left)} · 取消計時`;
+          } else {
+            stop();
+            button.textContent = `✓ 時間到 · 重新計時 ${clock(duration)}`;
+            status.textContent = `${name}的計時結束，請確認火候。`;
+          }
+        }
+        button.classList.add("running");
+        status.textContent = `已啟動${name}計時，${duration / 60} 分鐘。`;
+        interval = setInterval(tick, 250);
+        tick();
+      });
+    });
+  </script>
+</body>
+</html>
+Translating ingredient preparation layout into code

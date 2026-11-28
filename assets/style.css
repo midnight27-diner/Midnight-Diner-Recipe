@@ -1,0 +1,353 @@
+/* =========================================================
+   深夜食堂食譜｜全站共用日式和風樣式表 (assets/style.css)
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --night: #171f25;
+  --ink: #302923;
+  --muted: #6c6053;
+  --paper: #f7efdf;
+  --card: #fffaf0;
+  --rule: #cfc1aa;
+  --red: #933e30;
+  --amber: #edc388;
+  --serif: "Songti TC", "Noto Serif TC", "Yu Mincho", "PMingLiU", serif;
+  --sans: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 1rem/1.7 var(--sans);
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #2588ad; outline-offset: 4px; }
+
+.wrap { width: min(1120px, 90%); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: 1rem; top: -6rem; z-index: 5;
+  padding: .5rem 1rem; background: white; color: black;
+}
+.skip:focus { top: 1rem; }
+
+/* 頁首與暖簾夜色背景 */
+.night {
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at 85% 0%, #77503638, transparent 42%),
+    repeating-linear-gradient(90deg, transparent 0 3px, #ffffff02 3px 4px),
+    var(--night);
+  border-top: 4px solid var(--red);
+}
+
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-block: 1.15rem; border-bottom: 1px solid #ffffff24;
+}
+
+.brand { display: flex; align-items: center; gap: .65rem; }
+.seal {
+  display: grid; place-items: center; width: 2rem; height: 2rem;
+  border: 1px solid #cc8064; color: #efae90;
+  font: bold 1.2rem var(--serif); transform: rotate(-4deg);
+}
+.brand b { font: 600 1.08rem var(--serif); letter-spacing: .15em; }
+nav a { color: #e3d4bd; font-size: .86rem; padding: .4rem 0; }
+nav a:hover { color: white; text-decoration: underline; }
+
+/* Hero 區塊 */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 4vw, 4rem); align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+.hero--center {
+  grid-template-columns: 1fr;
+  text-align: center;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.hero--center .facts { justify-content: center; }
+
+.label {
+  margin: 0; color: var(--red); font: 700 .71rem/1.5 var(--sans);
+  letter-spacing: .19em; text-transform: uppercase;
+}
+.night .label { color: var(--amber); }
+
+h1, h2, h3, blockquote { font-family: var(--serif); }
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.22; letter-spacing: -.04em; margin: .75rem 0;
+}
+h1 span { display: block; color: #efd8b7; }
+h1 i { font-weight: 400; font-size: .58em; vertical-align: .12em; }
+
+.jp { color: #c9b8a2; font: .92rem var(--serif); letter-spacing: .07em; }
+.intro-lead { color: #dfd2be; font-size: 1.05rem; margin: 1rem 0 0; }
+
+.facts { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.8rem; }
+.facts span {
+  padding: .28rem .8rem; border: 1px solid #ffffff37;
+  border-radius: 99px; color: #eee1cf; font-size: .85rem;
+}
+
+/* 封面主視覺框（支援 AI 圖片與 SVG） */
+figure { margin: 0; }
+.scene {
+  overflow: hidden; border: 1px solid #d5b98b55; border-radius: 6rem 6rem .3rem .3rem;
+  background: #253037; box-shadow: 0 1.5rem 3rem #0003;
+}
+.scene img,
+.scene svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.scene figcaption {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .6rem 1rem; background: #22292c; color: #e0cdb1;
+  font: .76rem/1.5 var(--serif); letter-spacing: .1em;
+}
+
+/* 和紙質感主內容區 */
+main {
+  background-color: var(--paper);
+  background-image: radial-gradient(#8c75551c .65px, transparent .8px);
+  background-size: 5px 5px;
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
+}
+
+blockquote {
+  max-width: 49rem; margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  padding-left: 1.4rem; border-left: 3px solid var(--red);
+  font-size: clamp(1.08rem, 2vw, 1.4rem); line-height: 1.9;
+}
+
+/* =========================================================
+   首頁菜單格線 (index.html)
+   ========================================================= */
+.menu-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 1rem;
+  padding-bottom: 1rem; border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+.menu-header h2 { margin: .25rem 0 0; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.dish-card {
+  display: flex; flex-direction: column;
+  background: var(--card);
+  border: 1px solid #cbbba0;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 4px 6px 0 #d5c8b455;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.dish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 9px 0 #cbbba077;
+}
+.dish-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #253037;
+  border-bottom: 1px solid #d4c4a8;
+  overflow: hidden;
+}
+.dish-thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.dish-thumb--placeholder {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 75% 25%, #77503655, transparent 50%),
+    #222c32;
+  color: #e6d3b5;
+  font: .95rem var(--serif);
+  letter-spacing: .18em;
+}
+.dish-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+  display: flex; flex-direction: column; flex: 1;
+}
+.dish-ep {
+  font: 700 .72rem/1.4 var(--sans);
+  letter-spacing: .16em;
+  color: var(--red);
+}
+.dish-body h3 {
+  margin: .35rem 0 .4rem;
+  font-size: 1.35rem;
+}
+.dish-body p {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-size: .94rem;
+  flex: 1;
+}
+.dish-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: .75rem; border-top: 1px dotted var(--rule);
+  font-size: .84rem; color: var(--muted);
+}
+.dish-link {
+  color: var(--red); font-weight: 600;
+}
+
+/* =========================================================
+   食譜內頁雙欄與日式圖卡步驟 (recipes/*.html)
+   ========================================================= */
+.layout { display: grid; grid-template-columns: minmax(250px, .82fr) 1.5fr; gap: 6%; align-items: start; }
+
+.card {
+  background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--red);
+  padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 4px 5px 0 #d5c8b44d;
+}
+
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.3; margin: .35rem 0 1rem; }
+
+.servings {
+  display: flex; gap: .25rem; padding: .24rem;
+  border: 1px solid var(--rule); border-radius: .4rem;
+}
+.servings button {
+  flex: 1; border: 0; background: transparent; color: var(--ink);
+  border-radius: .2rem; min-height: 40px; font-size: .88rem;
+}
+.servings button[aria-pressed="true"] { background: var(--night); color: white; }
+
+dl { margin: 1.1rem 0 0; }
+dl div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .8rem;
+  padding: .72rem 0; border-bottom: 1px dotted var(--rule);
+}
+dl div:last-child { border: 0; }
+dd { margin: 0; flex-shrink: 0; font-weight: 650; }
+dt small { display: block; color: var(--muted); }
+.pair { margin: 1.2rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+
+/* 步驟圖卡：上方 AI 插畫，下方步驟文字 */
+.step-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+.step-card {
+  background: var(--card);
+  border: 1px solid #cbbba0;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 4px 6px 0 #d5c8b455;
+}
+.step-visual {
+  position: relative;
+  background: #f3e7d1;
+  border-bottom: 1px solid #d4c4a8;
+  padding: .65rem;
+}
+.step-visual::after {
+  content: "";
+  position: absolute;
+  inset: .4rem;
+  border: 1px solid #b59e7d66;
+  pointer-events: none;
+}
+.step-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .25rem;
+  background: #e8dac0;
+}
+.step-caption {
+  padding: 1.25rem 1.45rem 1.4rem;
+  background: linear-gradient(180deg, #fffdf8 0%, #fcf4e4 100%);
+}
+.step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .55rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px dashed #d6c6ad;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.kanji-stamp {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1.5px solid var(--red);
+  border-radius: .2rem;
+  color: var(--red);
+  font: 700 .92rem/1 var(--serif);
+  transform: rotate(-3deg);
+  background: #fff6f2;
+}
+.step-num {
+  font: 700 .75rem/1.4 var(--sans);
+  letter-spacing: .16em;
+  color: var(--red);
+}
+.step-jp {
+  font: .82rem/1.4 var(--serif);
+  color: #7c6752;
+  letter-spacing: .12em;
+}
+.step-caption h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.32rem;
+  color: var(--ink);
+}
+.step-caption p {
+  margin: 0;
+  color: #51463c;
+  line-height: 1.8;
+}
+
+.timer {
+  margin-top: .95rem; min-height: 42px; padding: .42rem .95rem;
+  border: 1px solid #aa7b65; border-radius: 2rem; background: #fffaf1;
+  color: #813d2d; font-size: .85rem; font-variant-numeric: tabular-nums;
+  transition: background .2s ease;
+}
+.timer:hover, .timer.running { background: #f1e0cc; }
+
+.note {
+  padding: 1.3rem 1.5rem; background: #ebe0ca;
+  border-left: 3px solid #916640; margin-top: 1.75rem;
+}
+.note h3 { margin: 0; font-size: 1.18rem; }
+.note p { margin: .4rem 0 0; }
+
+footer { color: #cdbda8; text-align: center; padding: 1.6rem; font: .9rem var(--serif); letter-spacing: .13em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  .hero, .layout { grid-template-columns: 1fr; }
+  .hero { gap: 1.7rem; }
+  .layout { gap: 2.5rem; }
+  .art { width: min(100%, 32rem); margin-inline: auto; }
+  .scene { border-radius: 3rem 3rem .3rem .3rem; }
+  .facts { margin-top: 1rem; }
+  .step-caption { padding: 1.05rem 1.15rem 1.2rem; }
+}
